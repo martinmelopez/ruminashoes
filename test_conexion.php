@@ -15,7 +15,7 @@ if ($conexion) {
 
     try {
         // ==========================================
-        // PRUEBA 1: TABLA CATEGORIAS
+        // PRUEBA 1: TABLA CATEGORÍAS
         // ==========================================
         echo "<h3>Tabla: Categorías</h3>";
         
