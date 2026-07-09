@@ -2,7 +2,8 @@
 
 return [
     'host' => 'localhost',
-    'dbname' => 'rumi_shoes',
+    'db_name' => 'rumi_shoes',
     'user' => 'root',
-    'password' => ''
+    'password' => '',
+    'charset' => 'utf8mb4'
 ];
