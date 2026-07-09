@@ -5,14 +5,16 @@ class Product {
     // Propiedades del producto
     private $id;
     private $nombre;
+    private $descripcion;
     private $precio;
     private $imagen;
     private $categoria_id; 
 
     // Constructor
-    public function __construct($id = null, $nombre = "", $precio = 0.0, $imagen = "", $categoria_id = null) {
+    public function __construct($id = null, $nombre = "", $descripcion = "", $precio = 0.0, $imagen = "", $categoria_id = null) {
         $this->id = $id;
         $this->nombre = $nombre;
+        $this->descripcion = $descripcion;
         $this->precio = $precio;
         $this->imagen = $imagen;
         $this->categoria_id = $categoria_id; 
@@ -25,6 +27,10 @@ class Product {
 
     public function getNombre() {
         return $this->nombre;
+    }
+
+    public function getDescripcion() {
+        return $this->descripcion;
     }
 
     public function getPrecio() {
@@ -46,6 +52,10 @@ class Product {
 
     public function setNombre($nombre) {
         $this->nombre = $nombre;
+    }
+
+    public function setDescripcion($descripcion) {
+        $this->descripcion = $descripcion;
     }
 
     public function setPrecio($precio) {
