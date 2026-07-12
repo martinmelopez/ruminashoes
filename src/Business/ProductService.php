@@ -67,4 +67,25 @@ class ProductService
 
         return $this->productRepository->obtenerPorCategoria((int)$idCategoria);
     }
+
+    /**
+     * Busca productos por término y categoría.
+     */
+    public function buscarProductosPorCategoria(string $termino, $idCategoria): array
+    {
+        if (!is_numeric($idCategoria) || $idCategoria <= 0) {
+            throw new Exception("Categoría no válida.");
+        }
+
+        $terminoLimpio = trim($termino);
+        if (empty($terminoLimpio)) {
+            return $this->obtenerProductosPorCategoria((int)$idCategoria);
+        }
+
+        if (strlen($terminoLimpio) < 2) {
+            throw new Exception("El término de búsqueda debe tener al menos 2 caracteres.");
+        }
+
+        return $this->productRepository->buscarPorNombreYCategoria($terminoLimpio, (int)$idCategoria);
+    }
 }

@@ -49,6 +49,28 @@ class ProductRepository
     }
 
     /**
+     * Busca productos por nombre y categoría en una sola consulta.
+     */
+    public function buscarPorNombreYCategoria(string $termino, int $idCategoria): array
+    {
+        $query = "SELECT id, nombre, descripcion, precio, imagen, categoria_id
+                  FROM producto
+                  WHERE nombre LIKE :termino AND categoria_id = :categoria_id";
+        $stmt = $this->db->prepare($query);
+
+        $terminoBusqueda = "%" . $termino . "%";
+        $stmt->bindParam(':termino', $terminoBusqueda, PDO::PARAM_STR);
+        $stmt->bindParam(':categoria_id', $idCategoria, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $productos = [];
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $productos[] = $this->mapearObjeto($row);
+        }
+        return $productos;
+    }
+
+    /**
      * Obtiene un producto individual (Ideal para agregarlo al carrito o ver detalles).
      */
     public function obtenerPorId(int $id): ?Product

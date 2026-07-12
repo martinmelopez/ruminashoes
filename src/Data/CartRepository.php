@@ -33,7 +33,7 @@ class CartRepository
             $stmtInsert->bindParam(':token_sesion', $tokenSesion, PDO::PARAM_STR);
             $stmtInsert->bindParam(':id_producto', $idProducto, PDO::PARAM_INT);
             $stmtInsert->bindParam(':cantidad', $cantidad, PDO::PARAM_INT);
-            $stmtInsert->bindParam(':precio', $precio);
+            $stmtInsert->bindParam(':precio', $precio, PDO::PARAM_STR);
             return $stmtInsert->execute();
         }
     }
@@ -43,7 +43,7 @@ class CartRepository
         $query = "SELECT c.id as id_carrito, c.cantidad, c.precio_unitario, 
                          p.id as id_producto, p.nombre, p.imagen 
                   FROM carrito c
-                  INNER JOIN productos p ON c.id_producto = p.id
+                  INNER JOIN producto p ON c.id_producto = p.id
                   WHERE c.token_sesion = :token_sesion";
 
         $stmt = $this->db->prepare($query);

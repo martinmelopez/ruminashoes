@@ -3,19 +3,22 @@
 
 require_once __DIR__ . '/../Models/Category.php';
 
-class CategoryRepository {
+class CategoryRepository
+{
     private $db;
 
     // Recibimos la conexión a la base de datos por el constructor
-    public function __construct(PDO $dbConnection) {
+    public function __construct(PDO $dbConnection)
+    {
         $this->db = $dbConnection;
     }
 
     /**
      * Obtiene todas las categorías (Dama/Hombre)
      */
-    public function obtenerTodas(): array {
-        $query = "SELECT id, nombre FROM categorias";
+    public function obtenerTodas(): array
+    {
+        $query = "SELECT id, nombre FROM categoria";
         $stmt = $this->db->prepare($query);
         $stmt->execute();
 
@@ -25,7 +28,7 @@ class CategoryRepository {
             $categoria = new Category();
             $categoria->setId($row['id']);
             $categoria->setNombre($row['nombre']);
-            
+
             $categorias[] = $categoria;
         }
         return $categorias;
@@ -34,8 +37,9 @@ class CategoryRepository {
     /**
      * Obtiene una categoría específica por su ID
      */
-    public function obtenerPorId(int $id): ?Category {
-        $query = "SELECT id, nombre FROM categorias WHERE id = :id";
+    public function obtenerPorId(int $id): ?Category
+    {
+        $query = "SELECT id, nombre FROM categoria WHERE id = :id";
         $stmt = $this->db->prepare($query);
         // BindParam protege contra Inyección SQL
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);

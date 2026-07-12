@@ -24,6 +24,27 @@ class CartController
     }
 
     /**
+     * Determina una URL de retorno segura dentro del sitio.
+     */
+    private function getRedirectPostAgregar(): string
+    {
+        if (!isset($_POST['redirigir_a'])) {
+            return 'carrito.php';
+        }
+
+        $redirect = trim((string)$_POST['redirigir_a']);
+        if ($redirect === '') {
+            return 'carrito.php';
+        }
+
+        if (preg_match('/^[a-zA-Z0-9._-]+\.php(\?[a-zA-Z0-9=&_%\-]*)?$/', $redirect) === 1) {
+            return $redirect;
+        }
+
+        return 'carrito.php';
+    }
+
+    /**
      * Acción invocada cuando el usuario presiona "Añadir al carrito" en el HTML.
      */
     public function agregar()
@@ -36,12 +57,12 @@ class CartController
 
             try {
                 $this->cartService->agregarAlCarrito($token, $idProducto, $cantidad);
-                // Redirigimos a la vista del carrito para que el usuario vea su producto
-                header("Location: carrito.php");
+                header("Location: " . $this->getRedirectPostAgregar());
                 exit;
             } catch (Exception $e) {
-                // En un caso real, mostrarías este error en la pantalla
-                echo "Error al agregar al carrito: " . $e->getMessage();
+                echo "<div style='color: red; padding: 20px; background: #ffe0e0; border: 1px solid red; border-radius: 5px;'>";
+                echo "<strong>Error al agregar al carrito:</strong> " . htmlspecialchars($e->getMessage());
+                echo "</div>";
             }
         }
     }
@@ -59,7 +80,9 @@ class CartController
                 header("Location: carrito.php");
                 exit;
             } catch (Exception $e) {
-                echo "Error al eliminar: " . $e->getMessage();
+                echo "<div style='color: red; padding: 20px; background: #ffe0e0; border: 1px solid red; border-radius: 5px;'>";
+                echo "<strong>Error al eliminar:</strong> " . htmlspecialchars($e->getMessage());
+                echo "</div>";
             }
         }
     }

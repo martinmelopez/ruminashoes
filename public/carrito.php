@@ -1,5 +1,6 @@
 <!-- Ubicación: public/carrito.php -->
 <?php
+session_start();
 require_once __DIR__ . '/../src/Data/CartRepository.php';
 require_once __DIR__ . '/../src/Data/ProductRepository.php';
 require_once __DIR__ . '/../src/Business/CartService.php';
@@ -55,16 +56,16 @@ $total = 0;
                 <?php foreach ($itemsCarrito as $item): ?>
                     <?php
                     // Suponiendo que el item devuelto tiene estos campos (depende de tu CartRepository)
-                    $subtotal = $item['cantidad'] * $item['precio'];
+                    $subtotal = $item['cantidad'] * $item['precio_unitario'];
                     $total += $subtotal;
                     ?>
                     <tr>
                         <td style="padding: 8px;"><?php echo htmlspecialchars($item['id_producto']); ?></td>
                         <td style="padding: 8px;"><?php echo htmlspecialchars($item['cantidad']); ?></td>
-                        <td style="padding: 8px;">$<?php echo number_format($item['precio'], 2); ?></td>
+                        <td style="padding: 8px;">$<?php echo number_format($item['precio_unitario'], 2); ?></td>
                         <td style="padding: 8px;">
                             <form method="POST" action="carrito.php">
-                                <input type="hidden" name="id_carrito" value="<?php echo $item['id']; ?>">
+                                <input type="hidden" name="id_carrito" value="<?php echo $item['id_carrito']; ?>">
                                 <button type="submit" class="btn btn-danger">Eliminar</button>
                             </form>
                         </td>

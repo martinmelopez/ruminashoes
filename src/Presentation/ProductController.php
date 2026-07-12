@@ -38,4 +38,28 @@ class ProductController
             return [];
         }
     }
+
+    /**
+     * Obtiene productos por categoría.
+     */
+    public function listarPorCategoria(int $idCategoria): array
+    {
+        try {
+            return $this->productService->obtenerProductosPorCategoria($idCategoria);
+        } catch (Exception $e) {
+            return [];
+        }
+    }
+
+    /**
+     * Busca productos filtrando por categoría.
+     */
+    public function buscarPorCategoria(string $termino, int $idCategoria): array
+    {
+        try {
+            return $this->productService->buscarProductosPorCategoria($termino, $idCategoria);
+        } catch (Exception $e) {
+            return [];
+        }
+    }
 }
