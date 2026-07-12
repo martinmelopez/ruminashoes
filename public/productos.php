@@ -1,11 +1,40 @@
+<!-- Ubicación: public/productos.php -->
+<?php
+// 1. Requerimos las dependencias (ajusta las rutas según cómo nombraste tus repositorios)
+require_once __DIR__ . '/../src/Data/ProductRepository.php';
+require_once __DIR__ . '/../src/Business/ProductService.php';
+require_once __DIR__ . '/../src/Presentation/ProductController.php';
+require_once __DIR__ . '/../src/Models/Product.php';
+require_once __DIR__ . '/../src/Data/Database.php'; // Tu archivo de conexión
+// 2. Instanciamos la arquitectura
+
+
+// Creamos la conexión a MySQL
+$conexion = new Database();
+
+// Le pasamos la conexión al Repositorio
+$repository = new ProductRepository($conexion->getConnection());
+
+$service = new ProductService($repository);
+$controller = new ProductController($service);
+
+// 3. Lógica del Buscador
+$terminoBusqueda = $_GET['buscar'] ?? '';
+if (!empty($terminoBusqueda)) {
+    $listaProductos = $controller->buscar($terminoBusqueda);
+} else {
+    $listaProductos = $controller->listarCatalogo();
+}
+?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RUMI SHOES - Productos</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Catálogo - RUMI SHOES</title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
+
 <body>
     <header>
         <h1>RUMI SHOES</h1>
@@ -17,18 +46,37 @@
         </nav>
     </header>
 
-    <main>
-        <section>
-            <h2>Catálogo</h2>
-            <form action="productos.php" method="get">
-                <input type="text" name="busqueda" placeholder="Buscar producto">
-                <button type="submit">Buscar</button>
-            </form>
-        </section>
-    </main>
+    <div class="container">
+        <h2>Nuestro Catálogo</h2>
 
-    <footer>
-        <p>&copy; 2026 RUMI SHOES</p>
-    </footer>
+        <!-- Formulario del Buscador -->
+        <form method="GET" action="productos.php" style="margin-bottom: 20px;">
+            <input type="text" name="buscar" placeholder="Buscar calzado..." value="<?php echo htmlspecialchars($terminoBusqueda); ?>">
+            <button type="submit" class="btn">Buscar</button>
+        </form>
+
+        <div class="grid-productos">
+            <?php if (empty($listaProductos)): ?>
+                <p>No se encontraron productos.</p>
+            <?php else: ?>
+                <?php foreach ($listaProductos as $producto): ?>
+                    <div class="tarjeta-producto">
+                        <!-- Extraemos los datos usando los getters de src/Models/Product.php -->
+                        <img src="../img/<?php echo htmlspecialchars($producto->getImagen()); ?>" alt="Calzado">
+                        <h3><?php echo htmlspecialchars($producto->getNombre()); ?></h3>
+                        <p>Precio: $<?php echo number_format($producto->getPrecio(), 2); ?></p>
+
+                        <!-- Formulario para agregar al carrito -->
+                        <form method="POST" action="carrito.php">
+                            <input type="hidden" name="id_producto" value="<?php echo $producto->getId(); ?>">
+                            <input type="number" name="cantidad" value="1" min="1" style="width: 50px;">
+                            <button type="submit" class="btn">Añadir al Carrito</button>
+                        </form>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+    </div>
 </body>
+
 </html>
